@@ -13,6 +13,27 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    "title": "B300 vs GB300 Rack-Scale: Choosing the Right Blackwell GPU for AI",
+    "slug": "b300-vs-gb300-performance-comparison",
+    "description": "Compare NVIDIA B300 node-based and GB300 rack-scale Blackwell GPUs: tray architecture, gang scheduling, and how Velda handles distributed training coordination.",
+    "excerpt": "NVIDIA's Blackwell generation offers two distinct options: the B300 for node-based deployments (8 GPUs/node) and the GB300 rack-scale system (72 GPUs in tray architecture). Understanding their differences is crucial for optimizing your AI infrastructure.",
+    "date": "2026-12-10",
+    "author": "Chuan Qiu",
+    "readingTime": "6 min",
+    "category": "Technical Comparison",
+    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200",
+    "tags": [
+      "gpu-computing",
+      "nvidia-blackwell",
+      "ai-infrastructure",
+      "gang-scheduling",
+      "distributed-training",
+      "b300",
+      "gb300",
+      "rack-scale"
+    ]
+  },
+  {
     "title": "NVIDIA Vera Rubin vs GB300: Complete AI Accelerator Comparison (2026)",
     "slug": "nvidia-vera-rubin-vs-gb300-comparison",
     "description": "In-depth comparison of NVIDIA Vera Rubin and GB300 Blackwell Ultra GPUs. Compare specifications, inference benchmarks, performance metrics, and pricing to choose the right AI accelerator for your workload.",
@@ -21,7 +42,7 @@ export const blogPosts: BlogPost[] = [
     "author": "Chuan Qiu",
     "readingTime": "8 min",
     "category": "Technical Blog",
-    "image": "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=1200",
+    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/07/nvidia-rubin-gpu.webp",
     "tags": [
       "artificial-intelligence",
       "gpu-computing",

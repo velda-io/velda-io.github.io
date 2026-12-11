@@ -6,7 +6,7 @@ date: 2026-11-12
 author: Chuan Qiu
 tags: [artificial-intelligence, gpu-computing, nvidia, ai-infrastructure, machine-learning, hardware-comparison, inference-optimization, data-center]
 keywords: ["NVIDIA Vera Rubin", "GB300 Blackwell Ultra", "Vera Rubin vs GB300", "AI accelerator comparison", "inference benchmark", "NVIDIA GPU comparison", "HBM4 vs HBM3E", "AI inference performance", "data center GPU", "NVLink bandwidth", "FP4 inference", "Blackwell architecture", "Rubin architecture", "GPU specifications 2026"]
-image: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=1200"
+image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/07/nvidia-rubin-gpu.webp"
 excerpt: "NVIDIA Vera Rubin vs GB300: Compare next-gen and current-gen AI accelerators. Detailed specs, inference benchmarks, and performance analysis to help you choose the right GPU."
 readingTime: "8 min"
 category: "Technical Blog"
