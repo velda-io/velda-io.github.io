@@ -13,6 +13,27 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    "title": "Distributed Builds with Velda: Offload make, CMake and Bazel with vrun",
+    "slug": "velda-distributed-build",
+    "description": "Speed up C/C++ and Bazel builds with Velda. Run builds on a 64-core machine with vrun, distribute compiler invocations across the cluster, and keep expensive GPUs idle until your workload actually runs.",
+    "excerpt": "Three ways to speed up builds with Velda: run the whole build on a 64-core machine, wrap the compiler to fan out compile jobs, and use Bazel's --run_under so only the workload runs on GPUs.",
+    "date": "2026-12-16",
+    "author": "Chuan Qiu",
+    "readingTime": "6 min",
+    "category": "Technical Blog",
+    "image": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200",
+    "tags": [
+      "distributed-build",
+      "bazel",
+      "cmake",
+      "make",
+      "vrun",
+      "velda",
+      "developer-productivity",
+      "gpu-computing"
+    ]
+  },
+  {
     "title": "B300 vs GB300 Rack-Scale: Choosing the Right Blackwell GPU for AI",
     "slug": "b300-vs-gb300-performance-comparison",
     "description": "Compare NVIDIA B300 node-based and GB300 rack-scale Blackwell GPUs: tray architecture, gang scheduling, and how Velda handles distributed training coordination.",
