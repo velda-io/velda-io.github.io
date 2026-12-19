@@ -13,6 +13,27 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    "title": "Run Ray Jobs on Velda: No Dependency Headaches, No Startup Delays",
+    "slug": "ray-on-velda-autoscaling-gpu-clusters",
+    "description": "Run Ray on Velda with no Docker images, no runtime_env and no per-node setup. Autoscaled Ray GPU workers share your environment, so dependencies are always in sync and new workers are ready to run jobs right away.",
+    "excerpt": "Ray workers on Velda share your environment, so there are no Docker images to build, no runtime_env to maintain and no per-node setup scripts. pip install once, and every autoscaled GPU worker already has it.",
+    "date": "2026-12-18",
+    "author": "Chuan Qiu",
+    "readingTime": "6 min",
+    "category": "Technical Blog",
+    "image": "https://images.unsplash.com/photo-1639322537228-f710d846310a?w=1200",
+    "tags": [
+      "ray",
+      "ray-autoscaler",
+      "gpu-computing",
+      "distributed-training",
+      "ray-jobs",
+      "velda",
+      "vrun",
+      "autoscaling"
+    ]
+  },
+  {
     "title": "Distributed Builds with Velda: Offload make, CMake and Bazel with vrun",
     "slug": "velda-distributed-build",
     "description": "Speed up C/C++ and Bazel builds with Velda. Run builds on a 64-core machine with vrun, distribute compiler invocations across the cluster, and keep expensive GPUs idle until your workload actually runs.",
