@@ -7,7 +7,7 @@ keywords: ["GPU pricing", "H100 pricing", "H200 pricing", "B300 pricing", "reser
 head:
   - - meta
     - name: description
-      content: Transparent GPU pricing for AI training and inference workloads. H100, H200, and B300 GPUs with spot and on-demand options. All-inclusive pricing with CPU, memory, and storage included.
+      content: Transparent GPU pricing for AI training and inference workloads. H100, H200, and B300 GPUs with spot and on-demand options. All-inclusive pricing with CPU and memory included. Storage is $0.10 per GB per month.
   - - meta
     - name: keywords
       content: GPU pricing, H100 pricing, H200 pricing, B300 pricing, reserved GPU capacity, spot GPU pricing, serverless GPU cost
@@ -34,7 +34,7 @@ head:
       content: GPU Pricing - H100, H200, B300 | Velda
   - - meta
     - name: twitter:description
-      content: Transparent GPU pricing. Pay-as-you-go or reserve capacity. All-inclusive with no hidden fees.
+      content: Transparent GPU pricing. Pay-as-you-go or reserve capacity. All-inclusive compute with no hidden fees.
   - - meta
     - name: twitter:image
       content: https://velda.io/og-preview.png
@@ -123,7 +123,7 @@ head:
               "name": "How much does GPU compute cost on Velda?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Velda offers transparent pay-as-you-go pricing. H100 GPUs start at $3.30/hr (spot) or $4.90/hr (on-demand). H200 GPUs start at $3.80/hr (spot) or $5.90/hr (on-demand). All prices include GPU, CPU, memory, and ephemeral storage with no hidden fees."
+                "text": "Velda offers transparent pay-as-you-go pricing. See the pricing table for per-hour rates for each pool, including spot options."
               }
             },
             {
@@ -131,7 +131,15 @@ head:
               "name": "What is included in the GPU pricing?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "All GPU pricing on Velda is all-inclusive. Each GPU instance includes the GPU itself, CPU cores, RAM, ephemeral disk storage, and networking. There are no separate charges for CPU, memory, or storage."
+                "text": "All GPU pricing on Velda is all-inclusive. Each GPU instance includes the GPU itself, CPU cores, RAM, ephemeral disk, and networking. There are no separate charges for CPU or memory. Persistent storage for instances and volumes is billed at $0.10 per GB per month."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "When am I billed for compute?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You are only billed for compute while your workload is running. For example, a GPU is billed only while the vrun or vbatch command that uses it is running. When the command finishes, the GPU is released and billing stops. You can keep a cheap shell or CPU instance open for editing and debugging, and attach a GPU only for the moments you need it. This avoids paying for idle GPUs. For example, if you spend 8 hours a day developing and only run 2 hours of GPU jobs, you pay for 2 GPU hours instead of 8, which reduces the GPU portion of your bill by 75%."
               }
             },
             {
@@ -170,7 +178,7 @@ head:
 
 <div class="mb-12 rounded-xl border border-[#d8d8d8] bg-[#f7f9fb] p-6">
   <h2 class="text-2xl font-semibold mb-2">All Inclusive Pricing</h2>
-  <p class="text-color-[#575858]">No subscription or hidden fees. You only pay for compute when your workload is running with vrun/vbatch. All prices include GPU, CPU, memory, and ephemeral disk. </p>
+  <p class="text-color-[#575858]">No subscription or hidden fees. You only pay for compute when your workload is running with vrun/vbatch. All compute prices include GPU, CPU, memory, and ephemeral disk. Persistent storage is billed separately, see <a href="#storage-pricing" class="underline decoration-dotted underline-offset-2">storage pricing</a>.</p>
 </div>
 
 <div class="mb-12">
@@ -300,9 +308,20 @@ head:
   </div>
 </div>
 
-<div class="mb-12 rounded-xl border border-[#d8d8d8] bg-[#f7f9fb] p-6">
-  <h2 class="text-2xl font-semibold mb-2">Storage pricing</h2>
-  <p class="text-color-[#575858]">We do not charge for storage at this moment. Your instance currently have a storage limit of 50 GiB.</p>
+<div id="storage-pricing" class="mb-12 rounded-xl border border-[#d8d8d8] bg-[#f7f9fb] p-6">
+  <h2 class="text-2xl font-semibold mb-4">Storage Pricing</h2>
+  <div class="grid gap-4 grid-cols-1 md:grid-cols-2">
+    <div class="rounded-lg border border-[#d8d8d8] bg-white p-4">
+      <h3 class="text-lg font-semibold mb-1">Instance storage</h3>
+      <p class="text-2xl font-bold mb-1">$0.10 <span class="text-sm font-normal text-color-[#575858]">per GB per month</span></p>
+      <p class="text-color-[#575858]">Persistent storage for your instance's file system.</p>
+    </div>
+    <div class="rounded-lg border border-[#d8d8d8] bg-white p-4">
+      <h3 class="text-lg font-semibold mb-1">Volumes</h3>
+      <p class="text-2xl font-bold mb-1">$0.10 <span class="text-sm font-normal text-color-[#575858]">per GB per month</span></p>
+      <p class="text-color-[#575858]">Shared volumes that can be mounted across instances and jobs.</p>
+    </div>
+  </div>
 </div>
 
 <div class="grid gap-6 mb-12 grid-cols-1 md:grid-cols-2">
@@ -323,26 +342,48 @@ head:
 <div class="mb-12">
   <h2 class="text-3xl font-bold mb-6">Frequently Asked Questions</h2>
   <div class="space-y-6">
-    <div class="rounded-xl border border-[#d8d8d8] bg-white p-6">
-      <h3 class="text-xl font-semibold mb-2 text-[#222]">How much does GPU compute cost on Velda?</h3>
-      <p class="text-color-[#575858]">Velda offers transparent pay-as-you-go pricing. H100 GPUs start at $3.30/hr (spot) or $4.90/hr (on-demand). H200 GPUs start at $3.80/hr (spot) or $5.90/hr (on-demand). All prices include GPU, CPU, memory, and ephemeral storage with no hidden fees. For B300 Blackwell GPUs, <a href="/reserve" class="text-[#0b63f6] hover:underline">contact us for reservation pricing</a>.</p>
-    </div>
-    <div class="rounded-xl border border-[#d8d8d8] bg-white p-6">
-      <h3 class="text-xl font-semibold mb-2 text-[#222]">What is included in the GPU pricing?</h3>
-      <p class="text-color-[#575858]">All GPU pricing on Velda is all-inclusive. Each GPU instance includes the GPU itself, CPU cores, RAM, ephemeral disk storage, and networking. There are no separate charges for CPU, memory, or storage. Learn more about our <a href="/serverless-gpu" class="text-[#0b63f6] hover:underline">serverless GPU infrastructure</a>.</p>
-    </div>
-    <div class="rounded-xl border border-[#d8d8d8] bg-white p-6">
-      <h3 class="text-xl font-semibold mb-2 text-[#222]">Can I reserve GPU capacity in advance?</h3>
-      <p class="text-color-[#575858]">Yes, Velda offers GPU capacity reservations for B300, H200, and H100 GPUs with flexible terms from 1 month to 5 years. Reserved capacity provides guaranteed availability and cost savings. You also receive spot credits for unused reserved capacity. <a href="/reserve" class="text-[#0b63f6] hover:underline">Reserve GPU capacity now</a> or <a href="/b300-gpu-reservation" class="text-[#0b63f6] hover:underline">learn about B300 reservations</a>.</p>
-    </div>
-    <div class="rounded-xl border border-[#d8d8d8] bg-white p-6">
-      <h3 class="text-xl font-semibold mb-2 text-[#222]">What is spot pricing vs on-demand pricing?</h3>
-      <p class="text-color-[#575858]">Spot pricing offers lower rates (up to 35% savings) for interruptible GPU instances. On-demand pricing provides guaranteed availability at standard rates. Spot instances are perfect for fault-tolerant workloads like ML training, while on-demand is best for production workloads requiring guaranteed uptime.</p>
-    </div>
-    <div class="rounded-xl border border-[#d8d8d8] bg-white p-6">
-      <h3 class="text-xl font-semibold mb-2 text-[#222]">How do I get started with Velda?</h3>
-      <p class="text-color-[#575858]">Sign up for <a href="https://cloud.velda.io" class="text-[#0b63f6] hover:underline">Velda Cloud</a> to get instant access to H100 and H200 GPUs with free monthly credits. No credit card required to start. For enterprise needs or B300 reservations, <a href="/reserve" class="text-[#0b63f6] hover:underline">reserve capacity</a> or <a href="/contact" class="text-[#0b63f6] hover:underline">contact our team</a>.</p>
-    </div>
+    <details class="group rounded-xl border border-[#d8d8d8] bg-white p-6">
+      <summary class="flex cursor-pointer list-none items-center justify-between text-xl font-semibold text-[#222] [&::-webkit-details-marker]:hidden">
+        <h3 class="text-xl font-semibold">How much does GPU compute cost on Velda?</h3>
+        <span class="ml-4 text-2xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <p class="text-color-[#575858] mt-3">Velda offers transparent pay-as-you-go pricing. See the pricing table above for per-hour rates for each pool, including spot options. For B300 Blackwell GPUs, <a href="/reserve" class="text-[#0b63f6] hover:underline">contact us for reservation pricing</a>.</p>
+    </details>
+    <details class="group rounded-xl border border-[#d8d8d8] bg-white p-6">
+      <summary class="flex cursor-pointer list-none items-center justify-between text-xl font-semibold text-[#222] [&::-webkit-details-marker]:hidden">
+        <h3 class="text-xl font-semibold">What is included in the GPU pricing?</h3>
+        <span class="ml-4 text-2xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <p class="text-color-[#575858] mt-3">All GPU pricing on Velda is all-inclusive. Each GPU instance includes the GPU itself, CPU cores, RAM, ephemeral disk, and networking. There are no separate charges for CPU or memory. Persistent storage for instances and volumes is billed at $0.10 per GB per month. Learn more about our <a href="/serverless-gpu" class="text-[#0b63f6] hover:underline">serverless GPU infrastructure</a>.</p>
+    </details>
+    <details class="group rounded-xl border border-[#d8d8d8] bg-white p-6">
+      <summary class="flex cursor-pointer list-none items-center justify-between text-xl font-semibold text-[#222] [&::-webkit-details-marker]:hidden">
+        <h3 class="text-xl font-semibold">When am I billed for compute?</h3>
+        <span class="ml-4 text-2xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <p class="text-color-[#575858] mt-3">You are only billed for compute while your workload is running. For example, a GPU is billed only while the <code>vrun</code> or <code>vbatch</code> command that uses it is running. When the command finishes, the GPU is released and billing stops. You can keep a cheap shell or CPU instance open for editing and debugging, and attach a GPU only for the moments you need it. This avoids paying for idle GPUs. For example, if you spend 8 hours a day developing and only run 2 hours of GPU jobs, you pay for 2 GPU hours instead of 8, which reduces the GPU portion of your bill by 75%.</p>
+    </details>
+    <details class="group rounded-xl border border-[#d8d8d8] bg-white p-6">
+      <summary class="flex cursor-pointer list-none items-center justify-between text-xl font-semibold text-[#222] [&::-webkit-details-marker]:hidden">
+        <h3 class="text-xl font-semibold">Can I reserve GPU capacity in advance?</h3>
+        <span class="ml-4 text-2xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <p class="text-color-[#575858] mt-3">Yes, Velda offers GPU capacity reservations for B300, H200, and H100 GPUs with flexible terms from 1 month to 5 years. Reserved capacity provides guaranteed availability and cost savings. You also receive spot credits for unused reserved capacity. <a href="/reserve" class="text-[#0b63f6] hover:underline">Reserve GPU capacity now</a> or <a href="/b300-gpu-reservation" class="text-[#0b63f6] hover:underline">learn about B300 reservations</a>.</p>
+    </details>
+    <details class="group rounded-xl border border-[#d8d8d8] bg-white p-6">
+      <summary class="flex cursor-pointer list-none items-center justify-between text-xl font-semibold text-[#222] [&::-webkit-details-marker]:hidden">
+        <h3 class="text-xl font-semibold">What is spot pricing vs on-demand pricing?</h3>
+        <span class="ml-4 text-2xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <p class="text-color-[#575858] mt-3">Spot pricing offers lower rates (up to 35% savings) for interruptible GPU instances. On-demand pricing provides guaranteed availability at standard rates. Spot instances are perfect for fault-tolerant workloads like ML training, while on-demand is best for production workloads requiring guaranteed uptime.</p>
+    </details>
+    <details class="group rounded-xl border border-[#d8d8d8] bg-white p-6">
+      <summary class="flex cursor-pointer list-none items-center justify-between text-xl font-semibold text-[#222] [&::-webkit-details-marker]:hidden">
+        <h3 class="text-xl font-semibold">How do I get started with Velda?</h3>
+        <span class="ml-4 text-2xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <p class="text-color-[#575858] mt-3">Sign up for <a href="https://cloud.velda.io" class="text-[#0b63f6] hover:underline">Velda Cloud</a> to get instant access to H100 and H200 GPUs. A credit card is required to start. For enterprise needs or B300 reservations, <a href="/reserve" class="text-[#0b63f6] hover:underline">reserve capacity</a> or <a href="/contact" class="text-[#0b63f6] hover:underline">contact our team</a>.</p>
+    </details>
   </div>
 </div>
 </div>
